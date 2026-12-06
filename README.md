@@ -2,7 +2,7 @@
 
 Amharic and Ethiopic text tools in one small package: Ge'ez numerals, Ethiopian calendar conversion, numbers in Amharic words, text normalization, and Latin ⇄ Fidel transliteration.
 
-- **Zero dependencies.** About 6 KB gzipped (measured with `npm run size`).
+- **Zero dependencies.** About 9 KB gzipped (measured with `npm run size`).
 - **Works offline.** Everything is plain code and tables; nothing calls a network.
 - **Tested.** 30 tests, including a round trip over every day from 1900 to 2100 and shared test vectors in [`spec/vectors.json`](spec/vectors.json) that ports to other languages can reuse.
 - **TypeScript types included.** ESM only, for Node 20+ and modern bundlers and browsers.
