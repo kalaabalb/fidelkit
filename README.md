@@ -4,7 +4,7 @@ Amharic and Ethiopic text tools in one small package: Ge'ez numerals, Ethiopian 
 
 - **Zero dependencies.** About 6 KB gzipped (measured with `npm run size`).
 - **Works offline.** Everything is plain code and tables; nothing calls a network.
-- **Tested.** 20 tests, including a round trip over every day from 1900 to 2100 and shared test vectors in [`spec/vectors.json`](spec/vectors.json) that ports to other languages can reuse.
+- **Tested.** 21 tests, including a round trip over every day from 1900 to 2100 and shared test vectors in [`spec/vectors.json`](spec/vectors.json) that ports to other languages can reuse.
 - **TypeScript types included.** ESM only, for Node 20+ and modern bundlers and browsers.
 
 > **Status: early (v0.1.0), not yet published to npm.** Transliteration (Latin ⇄ Fidel) and a web playground are planned but **not built yet**. See [Roadmap](#roadmap).
@@ -67,7 +67,7 @@ The test suite checks the conversion against known New Year dates (for example 1
 | `a` | ዐ → አ | ዐ → አ |
 | `ts` | ፀ → ጸ | ፀሐይ → ጸሀይ |
 
-Each syllable keeps its vowel order (ሔ → ሄ). Other options: Ethiopic punctuation to ASCII (default), Ge'ez numerals to digits, Unicode NFC.
+Each syllable keeps its vowel order (ሔ → ሄ). The rare 8th-slot letters ሗ and ፇ are left unchanged, because their sounds differ from the letters in the target row. Other options: Ethiopic punctuation to ASCII (default), Ge'ez numerals to digits, Unicode NFC.
 
 ## Limitations
 

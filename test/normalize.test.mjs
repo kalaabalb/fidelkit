@@ -20,15 +20,21 @@ test("leaves other scripts and punctuation alone", () => {
   assert.equal(normalizeAmharic("Hello, world! 123"), "Hello, world! 123");
 });
 
-test("every letter of every homophone row maps to the same order of its target row", () => {
-  const rows = [[0x1210, 0x1200], [0x1280, 0x1200], [0x1220, 0x1230], [0x12d0, 0x12a0], [0x1340, 0x1338]];
-  for (const [from, to] of rows) {
-    for (let i = 0; i < 8; i++) {
-      const ch = String.fromCodePoint(from + i);
-      if (/\p{Cn}/u.test(ch)) continue;
-      assert.equal(normalizeAmharic(ch), String.fromCodePoint(to + i), `U+${(from + i).toString(16)}`);
+test("every mapped letter goes to the same order of its target row", () => {
+  // [from, to, slots mapped]
+  const rows = [[0x1210, 0x1200, 7], [0x1280, 0x1200, 8], [0x1220, 0x1230, 8], [0x12d0, 0x12a0, 7], [0x1340, 0x1338, 7]];
+  for (const [from, to, slots] of rows) {
+    for (let i = 0; i < slots; i++) {
+      assert.equal(normalizeAmharic(String.fromCodePoint(from + i)), String.fromCodePoint(to + i), `U+${(from + i).toString(16)}`);
     }
   }
+});
+
+test("8th-slot letters whose sound differs from the target are left unchanged", () => {
+  assert.equal(normalizeAmharic("ሗ"), "ሗ"); // HHWA would otherwise become HOA
+  assert.equal(normalizeAmharic("ፇ"), "ፇ"); // TZOA would otherwise become TSWA
+  assert.equal(normalizeAmharic("ኇ"), "ሇ"); // XOA -> HOA: same sound
+  assert.equal(normalizeAmharic("ሧ"), "ሷ"); // SZWA -> SWA: same sound
 });
 
 test("only the requested families are collapsed", () => {

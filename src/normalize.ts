@@ -8,7 +8,8 @@
  * need to show it back to a reader.
  *
  * The mapping works on the Unicode layout, where every syllable row has its
- * orders (1st..7th, then an 8th slot in some rows) at fixed offsets:
+ * orders (1st..7th, then an 8th slot in some rows) at fixed offsets. The 8th
+ * slot is only mapped where both letters have the same sound (see FAMILY_ROWS):
  *   ሐ (U+1210) and ኀ (U+1280) rows  -> ሀ row (U+1200)
  *   ሠ (U+1220) row                  -> ሰ row (U+1230)
  *   ዐ (U+12D0) row                  -> አ row (U+12A0)
@@ -20,14 +21,18 @@ import { fromGeezNumber, isGeezNumber } from "./numerals.js";
 
 export type HomophoneFamily = "h" | "s" | "a" | "ts";
 
-const FAMILY_ROWS: Record<HomophoneFamily, Array<[from: number, to: number]>> = {
+// [from row start, to row start, number of slots mapped]. Slots 1-7 are the seven
+// orders and always line up. Slot 8 is only mapped where Unicode names it with the
+// same sound on both sides: ኇ (XOA) -> ሇ (HOA) and ሧ (SZWA) -> ሷ (SWA). It is NOT
+// mapped for ሗ (HHWA, not HOA) or ፇ (TZOA, not TSWA), which stay unchanged.
+const FAMILY_ROWS: Record<HomophoneFamily, Array<[from: number, to: number, slots: number]>> = {
   h: [
-    [0x1210, 0x1200], // ሐ -> ሀ
-    [0x1280, 0x1200], // ኀ -> ሀ
+    [0x1210, 0x1200, 7], // ሐ -> ሀ
+    [0x1280, 0x1200, 8], // ኀ -> ሀ
   ],
-  s: [[0x1220, 0x1230]], // ሠ -> ሰ
-  a: [[0x12d0, 0x12a0]], // ዐ -> አ
-  ts: [[0x1340, 0x1338]], // ፀ -> ጸ
+  s: [[0x1220, 0x1230, 8]], // ሠ -> ሰ
+  a: [[0x12d0, 0x12a0, 7]], // ዐ -> አ
+  ts: [[0x1340, 0x1338, 7]], // ፀ -> ጸ
 };
 
 const ALL_FAMILIES: HomophoneFamily[] = ["h", "s", "a", "ts"];
@@ -61,13 +66,8 @@ export interface NormalizeOptions {
 function buildMap(families: HomophoneFamily[]): Map<number, number> {
   const map = new Map<number, number>();
   for (const family of families) {
-    for (const [from, to] of FAMILY_ROWS[family]) {
-      for (let i = 0; i < 8; i++) {
-        // Skip slots that are unassigned in Unicode (for example U+12D7).
-        const ch = String.fromCodePoint(from + i);
-        if (/\p{Cn}/u.test(ch)) continue;
-        map.set(from + i, to + i);
-      }
+    for (const [from, to, slots] of FAMILY_ROWS[family]) {
+      for (let i = 0; i < slots; i++) map.set(from + i, to + i);
     }
   }
   return map;
