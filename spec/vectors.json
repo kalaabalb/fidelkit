@@ -1,327 +1,378 @@
 {
- "_comment": "Language-neutral test vectors for fidelkit. Ports to other languages (Dart, Python, ...) should pass these unchanged.",
- "geezNumerals": [
-  [
-   1,
-   "፩"
+  "_comment": "Language-neutral test vectors for fidelkit. Ports to other languages (Dart, Python, ...) should pass these unchanged.",
+  "geezNumerals": [
+    [
+      1,
+      "፩"
+    ],
+    [
+      9,
+      "፱"
+    ],
+    [
+      10,
+      "፲"
+    ],
+    [
+      11,
+      "፲፩"
+    ],
+    [
+      20,
+      "፳"
+    ],
+    [
+      99,
+      "፺፱"
+    ],
+    [
+      100,
+      "፻"
+    ],
+    [
+      101,
+      "፻፩"
+    ],
+    [
+      123,
+      "፻፳፫"
+    ],
+    [
+      999,
+      "፱፻፺፱"
+    ],
+    [
+      1000,
+      "፲፻"
+    ],
+    [
+      2018,
+      "፳፻፲፰"
+    ],
+    [
+      2026,
+      "፳፻፳፮"
+    ],
+    [
+      10000,
+      "፼"
+    ],
+    [
+      20000,
+      "፪፼"
+    ],
+    [
+      100000,
+      "፲፼"
+    ],
+    [
+      200000,
+      "፳፼"
+    ],
+    [
+      1000000,
+      "፻፼"
+    ],
+    [
+      100000000,
+      "፼፼"
+    ]
   ],
-  [
-   9,
-   "፱"
+  "numberWords": [
+    [
+      0,
+      "ዜሮ"
+    ],
+    [
+      1,
+      "አንድ"
+    ],
+    [
+      10,
+      "አሥር"
+    ],
+    [
+      11,
+      "አሥራ አንድ"
+    ],
+    [
+      19,
+      "አሥራ ዘጠኝ"
+    ],
+    [
+      20,
+      "ሃያ"
+    ],
+    [
+      21,
+      "ሃያ አንድ"
+    ],
+    [
+      99,
+      "ዘጠና ዘጠኝ"
+    ],
+    [
+      100,
+      "መቶ"
+    ],
+    [
+      120,
+      "መቶ ሃያ"
+    ],
+    [
+      200,
+      "ሁለት መቶ"
+    ],
+    [
+      315,
+      "ሦስት መቶ አሥራ አምስት"
+    ],
+    [
+      1000,
+      "ሺህ"
+    ],
+    [
+      1001,
+      "ሺህ አንድ"
+    ],
+    [
+      2000,
+      "ሁለት ሺህ"
+    ],
+    [
+      2026,
+      "ሁለት ሺህ ሃያ ስድስት"
+    ],
+    [
+      1000000,
+      "አንድ ሚሊዮን"
+    ],
+    [
+      2500000,
+      "ሁለት ሚሊዮን አምስት መቶ ሺህ"
+    ]
   ],
-  [
-   10,
-   "፲"
+  "calendarAnchors": [
+    {
+      "note": "Ethiopian Millennium",
+      "ethiopian": [
+        2000,
+        1,
+        1
+      ],
+      "gregorian": [
+        2007,
+        9,
+        12
+      ]
+    },
+    {
+      "note": "New Year after a leap year",
+      "ethiopian": [
+        2012,
+        1,
+        1
+      ],
+      "gregorian": [
+        2019,
+        9,
+        12
+      ]
+    },
+    {
+      "note": "New Year after a leap year",
+      "ethiopian": [
+        2016,
+        1,
+        1
+      ],
+      "gregorian": [
+        2023,
+        9,
+        12
+      ]
+    },
+    {
+      "note": "Pagume 6 of a leap year",
+      "ethiopian": [
+        2015,
+        13,
+        6
+      ],
+      "gregorian": [
+        2023,
+        9,
+        11
+      ]
+    },
+    {
+      "note": "ordinary New Year",
+      "ethiopian": [
+        2017,
+        1,
+        1
+      ],
+      "gregorian": [
+        2024,
+        9,
+        11
+      ]
+    },
+    {
+      "note": "Pagume 5 of a common year",
+      "ethiopian": [
+        2016,
+        13,
+        5
+      ],
+      "gregorian": [
+        2024,
+        9,
+        10
+      ]
+    },
+    {
+      "note": "ordinary New Year",
+      "ethiopian": [
+        2018,
+        1,
+        1
+      ],
+      "gregorian": [
+        2025,
+        9,
+        11
+      ]
+    },
+    {
+      "note": "ordinary New Year",
+      "ethiopian": [
+        2019,
+        1,
+        1
+      ],
+      "gregorian": [
+        2026,
+        9,
+        11
+      ]
+    },
+    {
+      "note": "New Year after a leap year",
+      "ethiopian": [
+        2020,
+        1,
+        1
+      ],
+      "gregorian": [
+        2027,
+        9,
+        12
+      ]
+    }
   ],
-  [
-   11,
-   "፲፩"
+  "leapYears": {
+    "ethiopianLeap": [
+      2015,
+      2019,
+      2023,
+      3
+    ],
+    "ethiopianCommon": [
+      2016,
+      2017,
+      2018,
+      2020,
+      0
+    ]
+  },
+  "normalize": [
+    {
+      "in": "ሐሙስ",
+      "out": "ሀሙስ",
+      "note": "ሐ -> ሀ (1st order kept)"
+    },
+    {
+      "in": "ኅዳር",
+      "out": "ህዳር",
+      "note": "ኅ (6th order of the ኀ row) -> ህ (6th order)"
+    },
+    {
+      "in": "ሠላም",
+      "out": "ሰላም"
+    },
+    {
+      "in": "ዓለም",
+      "out": "ኣለም",
+      "note": "ዓ (4th order) -> ኣ (4th order)"
+    },
+    {
+      "in": "ፀሐይ",
+      "out": "ጸሀይ"
+    },
+    {
+      "in": "ሦስት",
+      "out": "ሶስት",
+      "note": "ሦ (7th order of the ሠ row) -> ሶ"
+    },
+    {
+      "in": "ሰላም።",
+      "out": "ሰላም."
+    },
+    {
+      "in": "አንድ፡ሁለት፣ሦስት",
+      "out": "አንድ ሁለት,ሶስት"
+    }
   ],
-  [
-   20,
-   "፳"
-  ],
-  [
-   99,
-   "፺፱"
-  ],
-  [
-   100,
-   "፻"
-  ],
-  [
-   101,
-   "፻፩"
-  ],
-  [
-   123,
-   "፻፳፫"
-  ],
-  [
-   999,
-   "፱፻፺፱"
-  ],
-  [
-   1000,
-   "፲፻"
-  ],
-  [
-   2018,
-   "፳፻፲፰"
-  ],
-  [
-   2026,
-   "፳፻፳፮"
-  ],
-  [
-   10000,
-   "፼"
-  ],
-  [
-   20000,
-   "፪፼"
-  ],
-  [
-   100000,
-   "፲፼"
-  ],
-  [
-   200000,
-   "፳፼"
-  ],
-  [
-   1000000,
-   "፻፼"
-  ],
-  [
-   100000000,
-   "፼፼"
+  "transliteration": [
+    {
+      "fidel": "ሰላም",
+      "latin": "selam"
+    },
+    {
+      "fidel": "አዲስ አበባ",
+      "latin": "adis abeba"
+    },
+    {
+      "fidel": "ቋንቋ",
+      "latin": "qwanqwa"
+    },
+    {
+      "fidel": "አማርኛ",
+      "latin": "amarnya"
+    },
+    {
+      "fidel": "ኢትዮጵያ",
+      "latin": "ityoppya"
+    },
+    {
+      "fidel": "ሸ",
+      "latin": "she"
+    },
+    {
+      "fidel": "ስሀ",
+      "latin": "s'he",
+      "note": "ambiguous with ሸ, so a break is written"
+    },
+    {
+      "fidel": "ኢእ",
+      "latin": "i'e",
+      "note": "ambiguous with ኤ (ie)"
+    },
+    {
+      "fidel": "አአ",
+      "latin": "a'a",
+      "note": "ambiguous with ኣ (aa)"
+    },
+    {
+      "fidel": "ቅዋ",
+      "latin": "q'wa",
+      "note": "ambiguous with ቋ (qwa)"
+    },
+    {
+      "fidel": "ሷ",
+      "latin": "swa",
+      "note": "8th-slot labialized form"
+    }
   ]
- ],
- "numberWords": [
-  [
-   0,
-   "ዜሮ"
-  ],
-  [
-   1,
-   "አንድ"
-  ],
-  [
-   10,
-   "አሥር"
-  ],
-  [
-   11,
-   "አሥራ አንድ"
-  ],
-  [
-   19,
-   "አሥራ ዘጠኝ"
-  ],
-  [
-   20,
-   "ሃያ"
-  ],
-  [
-   21,
-   "ሃያ አንድ"
-  ],
-  [
-   99,
-   "ዘጠና ዘጠኝ"
-  ],
-  [
-   100,
-   "መቶ"
-  ],
-  [
-   120,
-   "መቶ ሃያ"
-  ],
-  [
-   200,
-   "ሁለት መቶ"
-  ],
-  [
-   315,
-   "ሦስት መቶ አሥራ አምስት"
-  ],
-  [
-   1000,
-   "ሺህ"
-  ],
-  [
-   1001,
-   "ሺህ አንድ"
-  ],
-  [
-   2000,
-   "ሁለት ሺህ"
-  ],
-  [
-   2026,
-   "ሁለት ሺህ ሃያ ስድስት"
-  ],
-  [
-   1000000,
-   "አንድ ሚሊዮን"
-  ],
-  [
-   2500000,
-   "ሁለት ሚሊዮን አምስት መቶ ሺህ"
-  ]
- ],
- "calendarAnchors": [
-  {
-   "note": "Ethiopian Millennium",
-   "ethiopian": [
-    2000,
-    1,
-    1
-   ],
-   "gregorian": [
-    2007,
-    9,
-    12
-   ]
-  },
-  {
-   "note": "New Year after a leap year",
-   "ethiopian": [
-    2012,
-    1,
-    1
-   ],
-   "gregorian": [
-    2019,
-    9,
-    12
-   ]
-  },
-  {
-   "note": "New Year after a leap year",
-   "ethiopian": [
-    2016,
-    1,
-    1
-   ],
-   "gregorian": [
-    2023,
-    9,
-    12
-   ]
-  },
-  {
-   "note": "Pagume 6 of a leap year",
-   "ethiopian": [
-    2015,
-    13,
-    6
-   ],
-   "gregorian": [
-    2023,
-    9,
-    11
-   ]
-  },
-  {
-   "note": "ordinary New Year",
-   "ethiopian": [
-    2017,
-    1,
-    1
-   ],
-   "gregorian": [
-    2024,
-    9,
-    11
-   ]
-  },
-  {
-   "note": "Pagume 5 of a common year",
-   "ethiopian": [
-    2016,
-    13,
-    5
-   ],
-   "gregorian": [
-    2024,
-    9,
-    10
-   ]
-  },
-  {
-   "note": "ordinary New Year",
-   "ethiopian": [
-    2018,
-    1,
-    1
-   ],
-   "gregorian": [
-    2025,
-    9,
-    11
-   ]
-  },
-  {
-   "note": "ordinary New Year",
-   "ethiopian": [
-    2019,
-    1,
-    1
-   ],
-   "gregorian": [
-    2026,
-    9,
-    11
-   ]
-  },
-  {
-   "note": "New Year after a leap year",
-   "ethiopian": [
-    2020,
-    1,
-    1
-   ],
-   "gregorian": [
-    2027,
-    9,
-    12
-   ]
-  }
- ],
- "leapYears": {
-  "ethiopianLeap": [
-   2015,
-   2019,
-   2023,
-   3
-  ],
-  "ethiopianCommon": [
-   2016,
-   2017,
-   2018,
-   2020,
-   0
-  ]
- },
- "normalize": [
-  {
-   "in": "ሐሙስ",
-   "out": "ሀሙስ",
-   "note": "ሐ -> ሀ (1st order kept)"
-  },
-  {
-   "in": "ኅዳር",
-   "out": "ህዳር",
-   "note": "ኅ (6th order of the ኀ row) -> ህ (6th order)"
-  },
-  {
-   "in": "ሠላም",
-   "out": "ሰላም"
-  },
-  {
-   "in": "ዓለም",
-   "out": "ኣለም",
-   "note": "ዓ (4th order) -> ኣ (4th order)"
-  },
-  {
-   "in": "ፀሐይ",
-   "out": "ጸሀይ"
-  },
-  {
-   "in": "ሦስት",
-   "out": "ሶስት",
-   "note": "ሦ (7th order of the ሠ row) -> ሶ"
-  },
-  {
-   "in": "ሰላም።",
-   "out": "ሰላም."
-  },
-  {
-   "in": "አንድ፡ሁለት፣ሦስት",
-   "out": "አንድ ሁለት,ሶስት"
-  }
- ]
 }

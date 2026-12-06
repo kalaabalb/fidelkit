@@ -1,13 +1,13 @@
 # fidelkit
 
-Amharic and Ethiopic text tools in one small package: Ge'ez numerals, Ethiopian calendar conversion, numbers in Amharic words, and text normalization.
+Amharic and Ethiopic text tools in one small package: Ge'ez numerals, Ethiopian calendar conversion, numbers in Amharic words, text normalization, and Latin ⇄ Fidel transliteration.
 
 - **Zero dependencies.** About 6 KB gzipped (measured with `npm run size`).
 - **Works offline.** Everything is plain code and tables; nothing calls a network.
-- **Tested.** 21 tests, including a round trip over every day from 1900 to 2100 and shared test vectors in [`spec/vectors.json`](spec/vectors.json) that ports to other languages can reuse.
+- **Tested.** 30 tests, including a round trip over every day from 1900 to 2100 and shared test vectors in [`spec/vectors.json`](spec/vectors.json) that ports to other languages can reuse.
 - **TypeScript types included.** ESM only, for Node 20+ and modern bundlers and browsers.
 
-> **Status: early (v0.1.0), not yet published to npm.** Transliteration (Latin ⇄ Fidel) and a web playground are planned but **not built yet**. See [Roadmap](#roadmap).
+> **Status: early (v0.1.0), not yet published to npm.** A web playground is planned but **not built yet**. See [Roadmap](#roadmap).
 
 ## Install
 
@@ -24,7 +24,7 @@ npm test
 import {
   toGeezNumber, fromGeezNumber, numberToAmharicWords,
   gregorianToEthiopian, ethiopianToGregorian, formatEthiopian,
-  normalizeAmharic,
+  normalizeAmharic, fidelToLatin, latinToFidel,
 } from "fidelkit";
 
 toGeezNumber(2018);            // "፳፻፲፰"
@@ -40,6 +40,9 @@ formatEthiopian(e.year, e.month, e.day, { lang: "en", weekday: true, era: true }
 ethiopianToGregorian(2019, 1, 1);  // { year: 2026, month: 9, day: 11 }
 
 normalizeAmharic("ሐሙስ ፀሐይ ሠላም።");  // "ሀሙስ ጸሀይ ሰላም."
+
+fidelToLatin("አዲስ አበባ");   // "adis abeba"
+latinToFidel("selam");       // "ሰላም"
 ```
 
 ## What it does
@@ -69,17 +72,31 @@ The test suite checks the conversion against known New Year dates (for example 1
 
 Each syllable keeps its vowel order (ሔ → ሄ). The rare 8th-slot letters ሗ and ፇ are left unchanged, because their sounds differ from the letters in the target row. Other options: Ethiopic punctuation to ASCII (default), Ge'ez numerals to digits, Unicode NFC.
 
+### Transliteration
+
+`fidelToLatin(text)` and `latinToFidel(text)` convert between Fidel and a Latin spelling. The scheme is this library's own (not SERA or ISO), and is built so that it can be read back:
+
+| Order | 1st | 2nd | 3rd | 4th | 5th | 6th | 7th |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Suffix | e | u | i | a | ie | (none) | o |
+| Example | ሰ se | ሱ su | ሲ si | ሳ sa | ሴ sie | ስ s | ሶ so |
+
+Consonants: h l m r s sh q b v t ch n ny k kh w z zh y d dh j g, and tt (ጠ), chh (ጨ), pp (ጰ), ts (ጸ), f, p. Labialized rows use `w` (ቋ qwa, ኳ kwa), as do the 8th-slot forms (ሷ swa). The glottal row is vowel-only: አ a, ኡ u, ኢ i, ኣ aa, ኤ ie, እ e, ኦ o.
+
+Some sequences are ambiguous on their own: ስ + ሀ would read as ሸ ("she"). The encoder writes an apostrophe where that happens (`s'he`), and the decoder drops an apostrophe between two syllables. For Ethiopic syllables, spaces and punctuation, `latinToFidel(fidelToLatin(x))` equals `x` once homophones are normalized (the tests check every syllable, every pair, and thousands of random runs). Pass `{ homophones: false }` to keep ሐ ሠ ዐ ፀ as they are (they then pass through untransliterated).
+
 ## Limitations
 
 - **Normalization is lossy.** It cannot be undone, and it changes some real words: ዓ.ም ("E.C.") becomes ኣ.ም, because ዓ (4th order of ዐ) maps to ኣ (4th order of አ). Keep the original text for display and normalize only for matching.
 - **Spellings need native review.** Month names, weekday names and the number words use common spellings; Amharic allows variants (for example ሦስት/ሶስት, አሥር/አስር). If you spot a wrong or unusual spelling, please open an issue.
+- **Transliteration** is lower-case only, drops case and the original homophone choice, and leaves syllables outside the table (such as ሗ) unchanged. Text that mixes Latin letters into Fidel, or contains a literal apostrophe between syllables, will not round-trip. The conventions (for example አ = a, ኣ = aa, ጠ = tt) are a design choice; native-speaker feedback is welcome.
 - **Number words** cover cardinal numbers only, with no ordinals, fractions or negatives.
 - **The date layout** produced by `formatEthiopian` is this library's own convention, not a standard.
 - **Not yet covered:** moveable holidays, historical calendar reform dates, Tigrinya and Oromo calendar names.
 
 ## Roadmap
 
-- [ ] Latin ⇄ Fidel transliteration as a standalone function (no UI framework needed), with a documented scheme and round-trip tests
+- [x] Latin ⇄ Fidel transliteration with a documented scheme and round-trip tests
 - [ ] Web playground that works offline
 - [ ] Publish to npm with provenance
 - [ ] Dart port for Flutter, reusing `spec/vectors.json`

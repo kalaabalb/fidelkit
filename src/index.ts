@@ -26,3 +26,6 @@ export type { DateParts, Lang, FormatOptions } from "./calendar.js";
 
 export { normalizeAmharic } from "./normalize.js";
 export type { NormalizeOptions, HomophoneFamily } from "./normalize.js";
+
+export { fidelToLatin, latinToFidel } from "./transliterate.js";
+export type { FidelToLatinOptions } from "./transliterate.js";
