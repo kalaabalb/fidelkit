@@ -7,7 +7,7 @@ Amharic and Ethiopic text tools in one small package: Ge'ez numerals, Ethiopian 
 - **Tested.** 30 tests, including a round trip over every day from 1900 to 2100 and shared test vectors in [`spec/vectors.json`](spec/vectors.json) that ports to other languages can reuse.
 - **TypeScript types included.** ESM only, for Node 20+ and modern bundlers and browsers.
 
-> **Status: early (v0.1.0), not yet published to npm.** An offline playground lives in [`docs/`](docs/) (run `npm run site`, then serve that folder). See [Roadmap](#roadmap).
+> **Status: early (v0.1.0), not yet published to npm.** **[Try the offline playground](https://kalaabalb.github.io/fidelkit/)** (source in [`docs/`](docs/); rebuild with `npm run site`). See [Roadmap](#roadmap).
 
 ## Install
 
@@ -97,7 +97,7 @@ Some sequences are ambiguous on their own: ስ + ሀ would read as ሸ ("she"). 
 ## Roadmap
 
 - [x] Latin ⇄ Fidel transliteration with a documented scheme and round-trip tests
-- [x] Web playground that works offline (source in `docs/`; hosted link to follow)
+- [x] Web playground that works offline ([live](https://kalaabalb.github.io/fidelkit/))
 - [ ] Publish to npm with provenance
 - [ ] Dart port for Flutter, reusing `spec/vectors.json`
 - [ ] Fixed Ethiopian holidays
