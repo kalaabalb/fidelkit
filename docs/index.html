@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fidelkit playground</title>
+<meta name="description" content="Offline Amharic toolkit: transliteration, Ge'ez numerals, Ethiopian calendar, number words, normalization.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#fbf8f1;--fg:#1f2a24;--muted:#5d6b63;--card:#fff;--line:#ddd6c6;--accent:#2f6f4f;--accent-fg:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e8efe9;--muted:#9fb0a5;--card:#1c2420;--line:#2e3a33;--accent:#6fbf94;--accent-fg:#10201a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,"Noto Sans Ethiopic","Abyssinica SIL",sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:.2em 0}
+.sub{color:var(--muted);margin:0 0 16px}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 12px;border-radius:999px;font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+section[hidden]{display:none}
+label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+textarea,input,select{width:100%;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px}
+textarea{min-height:84px;resize:vertical}
+.out{margin-top:10px;padding:10px;border-radius:8px;background:var(--bg);border:1px dashed var(--line);min-height:2.6em;white-space:pre-wrap;word-break:break-word;font-size:1.1rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1 1 90px}
+.note{color:var(--muted);font-size:.85rem;margin-top:8px}
+footer{margin-top:20px;color:var(--muted);font-size:.85rem}
+a{color:var(--accent)}
+.err{color:#b3261e}
+</style>
+</head>
+<body>
+<main>
+<h1>fidelkit <span aria-hidden="true">ፊደል</span></h1>
+<p class="sub">Amharic text tools. Everything runs in your browser and works offline once loaded.</p>
+<nav role="tablist" id="tabs"></nav>
+
+<section id="p-translit" data-title="Transliterate">
+  <label for="tl-in">Text (Fidel or Latin)</label>
+  <textarea id="tl-in" spellcheck="false">ሰላም አዲስ አበባ</textarea>
+  <div class="row" style="margin-top:8px"><select id="tl-dir"><option value="auto">Auto-detect direction</option><option value="f2l">Fidel → Latin</option><option value="l2f">Latin → Fidel</option></select></div>
+  <div class="out" id="tl-out" aria-live="polite"></div>
+  <p class="note">Scheme: orders are e u i a ie (none) o, so ሰ = se, ስ = s. An apostrophe separates syllables that would otherwise merge (s'he).</p>
+</section>
+
+<section id="p-num" data-title="Numerals" hidden>
+  <label for="nu-in">Number or Ge'ez numeral</label>
+  <input id="nu-in" value="2018" inputmode="text" spellcheck="false">
+  <div class="out" id="nu-out" aria-live="polite"></div>
+  <p class="note">Ge'ez numerals have no zero, so 0 is spelled in words only.</p>
+</section>
+
+<section id="p-cal" data-title="Calendar" hidden>
+  <div class="row">
+    <div><label for="ca-date">Gregorian date</label><input type="date" id="ca-date"></div>
+  </div>
+  <div class="out" id="ca-out" aria-live="polite"></div>
+  <label>Ethiopian → Gregorian</label>
+  <div class="row"><input id="ea-y" type="number" placeholder="Year" value="2019"><input id="ea-m" type="number" min="1" max="13" placeholder="Month" value="1"><input id="ea-d" type="number" min="1" max="30" placeholder="Day" value="1"></div>
+  <div class="out" id="ea-out" aria-live="polite"></div>
+</section>
+
+<section id="p-norm" data-title="Normalize" hidden>
+  <label for="no-in">Amharic text</label>
+  <textarea id="no-in" spellcheck="false">ሐሙስ ፀሐይ ሠላም።</textarea>
+  <div class="out" id="no-out" aria-live="polite"></div>
+  <p class="note">Merges letters that sound the same (ሐ ኀ → ሀ, ሠ → ሰ, ዐ → አ, ፀ → ጸ) and maps Ethiopic punctuation to ASCII. Lossy: use it for matching, not for display.</p>
+</section>
+
+<footer>Open source (MIT): <a href="https://github.com/kalaabalb/fidelkit">github.com/kalaabalb/fidelkit</a>. Spellings of names and number words are awaiting native review.</footer>
+</main>
+<script type="module">
+import * as F from "./lib/index.js";
+const $ = (id) => document.getElementById(id);
+const sections = [...document.querySelectorAll("section")];
+const tabs = $("tabs");
+sections.forEach((s, i) => {
+  const b = document.createElement("button");
+  b.textContent = s.dataset.title; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", i === 0);
+  b.onclick = () => { sections.forEach((x, j) => { x.hidden = i !== j; }); [...tabs.children].forEach((t, j) => t.setAttribute("aria-selected", i === j)); };
+  tabs.append(b);
+});
+const show = (id, text, err) => { const el = $(id); el.textContent = text; el.classList.toggle("err", !!err); };
+const safe = (id, fn) => { try { show(id, fn()); } catch (e) { show(id, e.message, true); } };
+
+function translit() {
+  const v = $("tl-in").value, d = $("tl-dir").value;
+  const hasFidel = /[ሀ-፿]/.test(v);
+  return (d === "f2l" || (d === "auto" && hasFidel)) ? F.fidelToLatin(v) : F.latinToFidel(v);
+}
+function numerals() {
+  const v = $("nu-in").value.trim();
+  if (/[፩-፼]/.test(v)) { const n = F.fromGeezNumber(v); return `${n}\n${F.numberToAmharicWords(n)}`; }
+  const n = Number(v);
+  if (!Number.isInteger(n)) throw new RangeError("Enter a whole number or a Ge'ez numeral");
+  return (n >= 1 ? F.toGeezNumber(n) + "\n" : "") + F.numberToAmharicWords(n);
+}
+function cal() {
+  const [y, m, d] = $("ca-date").value.split("-").map(Number);
+  if (!y) return "";
+  const e = F.gregorianToEthiopian(y, m, d);
+  return F.formatEthiopian(e.year, e.month, e.day, { weekday: true, era: true }) + "\n" + F.formatEthiopian(e.year, e.month, e.day, { lang: "en", weekday: true, era: true });
+}
+function eth() {
+  const g = F.ethiopianToGregorian(+$("ea-y").value, +$("ea-m").value, +$("ea-d").value);
+  return `${g.year}-${String(g.month).padStart(2, "0")}-${String(g.day).padStart(2, "0")}`;
+}
+const norm = () => F.normalizeAmharic($("no-in").value);
+const wire = (ids, id, fn) => ids.forEach((i) => $(i).addEventListener("input", () => safe(id, fn)));
+wire(["tl-in", "tl-dir"], "tl-out", translit);
+wire(["nu-in"], "nu-out", numerals);
+wire(["ca-date"], "ca-out", cal);
+wire(["ea-y", "ea-m", "ea-d"], "ea-out", eth);
+wire(["no-in"], "no-out", norm);
+const t = new Date();
+$("ca-date").value = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}`;
+[["tl-out", translit], ["nu-out", numerals], ["ca-out", cal], ["ea-out", eth], ["no-out", norm]].forEach(([id, fn]) => safe(id, fn));
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>

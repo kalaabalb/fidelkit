@@ -12,16 +12,37 @@
     }
   },
   "sideEffects": false,
-  "files": ["dist", "spec", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "spec",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node scripts/test.mjs",
-    "size": "node scripts/size.mjs"
+    "size": "node scripts/size.mjs",
+    "site": "npm run build && node scripts/build-site.mjs"
   },
-  "engines": { "node": ">=20" },
-  "keywords": ["amharic", "ethiopic", "geez", "ethiopian-calendar", "transliteration", "i18n", "typescript"],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "amharic",
+    "ethiopic",
+    "geez",
+    "ethiopian-calendar",
+    "transliteration",
+    "i18n",
+    "typescript"
+  ],
   "author": "Kalaab Alebachew",
   "license": "MIT",
-  "repository": { "type": "git", "url": "git+https://github.com/kalaabalb/fidelkit.git" },
-  "devDependencies": { "typescript": "^5.6.0 || ^7.0.0" }
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kalaabalb/fidelkit.git"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0 || ^7.0.0"
+  }
 }
