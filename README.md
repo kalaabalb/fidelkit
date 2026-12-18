@@ -51,6 +51,16 @@ fidelToLatin("አዲስ አበባ");   // "adis abeba"
 latinToFidel("selam");       // "ሰላም"
 ```
 
+## Command line
+
+```bash
+npx fidelkit fidel selam        # ሰላም
+npx fidelkit geez 123           # ፻፳፫
+npx fidelkit words 2026         # ሁለት ሺህ ሃያ ስድስት
+npx fidelkit date 2026-09-11    # ዓርብ፣ መስከረም 1 2019 ዓ.ም
+npx fidelkit help
+```
+
 ## What it does
 
 ### Ge'ez numerals
