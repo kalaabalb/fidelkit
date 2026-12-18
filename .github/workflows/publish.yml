@@ -1,0 +1,29 @@
+name: Publish to npm
+
+# Publishes with npm trusted publishing (OIDC): no token is stored anywhere,
+# and the package gets a provenance attestation tying it to this commit.
+# Trigger: push a tag like v0.2.0 (the tag must match package.json's version).
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+      # Trusted publishing needs a recent npm.
+      - run: npm install -g npm@latest
+      - run: npm install
+      - name: Check tag matches package version
+        run: test "v$(node -p "require('./package.json').version")" = "${GITHUB_REF_NAME}"
+      - run: npm test
+      - run: npm publish --access public --provenance
