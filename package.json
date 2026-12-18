@@ -1,6 +1,6 @@
 {
   "name": "fidelkit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Amharic and Ethiopic text toolkit: Ge'ez numerals, Ethiopian calendar, number words and text normalization. Zero dependencies.",
   "type": "module",
   "main": "./dist/index.js",
