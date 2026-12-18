@@ -11,7 +11,13 @@ Amharic and Ethiopic text tools in one small package: Ge'ez numerals, Ethiopian 
 
 ## Install
 
-Not on npm yet. From a clone:
+```bash
+npm install fidelkit
+```
+
+Dart/Flutter: the port lives in [`dart/`](dart/) and shares the same test vectors (not on pub.dev yet).
+
+To work on the library itself, clone the repo and run:
 
 ```bash
 npm install
@@ -98,8 +104,8 @@ Some sequences are ambiguous on their own: ስ + ሀ would read as ሸ ("she"). 
 
 - [x] Latin ⇄ Fidel transliteration with a documented scheme and round-trip tests
 - [x] Web playground that works offline ([live](https://kalaabalb.github.io/fidelkit/))
-- [ ] Publish to npm with provenance
-- [ ] Dart port for Flutter, reusing `spec/vectors.json`
+- [x] Publish to npm (v0.1.0). Provenance (a verified-build badge) still needs a GitHub Actions publish workflow
+- [x] Dart port for Flutter, reusing `spec/vectors.json` (in `dart/`; publishing to pub.dev is pending)
 - [ ] Fixed Ethiopian holidays
 
 ## Contributing
