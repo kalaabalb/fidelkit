@@ -22,3 +22,14 @@ jobs:
       - run: npm install
       - run: npm test
       - run: npm run size
+  dart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+        working-directory: dart
+      - run: dart analyze
+        working-directory: dart
+      - run: dart test
+        working-directory: dart
