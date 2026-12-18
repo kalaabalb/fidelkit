@@ -472,3 +472,104 @@ String fidelToLatin(String text,
   }
   return out.toString();
 }
+
+/// A rule-based public holiday date expressed in the Gregorian calendar.
+class Holiday {
+  const Holiday({
+    required this.id,
+    required this.nameAm,
+    required this.nameEn,
+    required this.date,
+  });
+
+  final String id;
+  final String nameAm;
+  final String nameEn;
+  final DateParts date;
+}
+
+const _holidayRangeError =
+    'Holidays are supported for Gregorian years 1900 to 2099';
+
+DateParts _addGregorianDays(DateParts date, int days) {
+  final result = DateTime.utc(date.year, date.month, date.day + days);
+  return (year: result.year, month: result.month, day: result.day);
+}
+
+DateParts _orthodoxEaster(int year) {
+  final a = year % 4,
+      b = year % 7,
+      c = year % 19,
+      d = (19 * c + 15) % 30,
+      e = (2 * a + 4 * b - d + 34) % 7,
+      month = (d + e + 114) ~/ 31,
+      day = ((d + e + 114) % 31) + 1;
+  return _addGregorianDays((year: year, month: month, day: day), 13);
+}
+
+/// Returns the ten rule-based Ethiopian holidays for [gregorianYear], sorted by date.
+/// Years outside 1900–2099 throw [RangeError].
+List<Holiday> ethiopianHolidays(int gregorianYear) {
+  if (gregorianYear < 1900 || gregorianYear > 2099) {
+    throw RangeError(_holidayRangeError);
+  }
+  final y = gregorianYear, easter = _orthodoxEaster(gregorianYear);
+  final holidays = <Holiday>[
+    Holiday(
+        id: 'genna',
+        nameAm: 'ገና',
+        nameEn: 'Ethiopian Christmas (Genna)',
+        date: (year: y, month: 1, day: 7)),
+    Holiday(
+        id: 'timkat',
+        nameAm: 'ጥምቀት',
+        nameEn: 'Epiphany (Timkat)',
+        date: (year: y, month: 1, day: 19)),
+    Holiday(
+        id: 'adwa',
+        nameAm: 'የዓድዋ ድል በዓል',
+        nameEn: 'Victory of Adwa',
+        date: ethiopianToGregorian(y - 8, 6, 23)),
+    Holiday(
+        id: 'siklet',
+        nameAm: 'ስቅለት',
+        nameEn: 'Good Friday (Siklet)',
+        date: _addGregorianDays(easter, -2)),
+    Holiday(
+        id: 'labour',
+        nameAm: 'የሠራተኞች ቀን',
+        nameEn: 'Labour Day',
+        date: (year: y, month: 5, day: 1)),
+    Holiday(
+        id: 'fasika',
+        nameAm: 'ትንሣኤ (ፋሲካ)',
+        nameEn: 'Easter (Fasika)',
+        date: easter),
+    Holiday(
+        id: 'patriots',
+        nameAm: 'የአርበኞች ድል ቀን',
+        nameEn: "Patriots' Victory Day",
+        date: ethiopianToGregorian(y - 8, 8, 27)),
+    Holiday(
+        id: 'derg',
+        nameAm: 'ደርግ የወደቀበት ቀን',
+        nameEn: 'Downfall of the Derg',
+        date: ethiopianToGregorian(y - 8, 9, 20)),
+    Holiday(
+        id: 'enkutatash',
+        nameAm: 'እንቁጣጣሽ',
+        nameEn: 'Ethiopian New Year (Enkutatash)',
+        date: ethiopianToGregorian(y - 7, 1, 1)),
+    Holiday(
+        id: 'meskel',
+        nameAm: 'መስቀል',
+        nameEn: 'Finding of the True Cross (Meskel)',
+        date: (year: y, month: 9, day: 27)),
+  ];
+  holidays.sort((a, b) {
+    final dateA = a.date.year * 10000 + a.date.month * 100 + a.date.day;
+    final dateB = b.date.year * 10000 + b.date.month * 100 + b.date.day;
+    return dateA.compareTo(dateB);
+  });
+  return holidays;
+}

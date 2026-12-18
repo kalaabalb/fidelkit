@@ -56,8 +56,9 @@ void main() {
     expect(latinToFidel('salām!'), isNotEmpty);
   });
   test('differential fixtures generated from the TypeScript reference', () {
-    final fx = jsonDecode(File('../spec/translit-fixtures.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final fx =
+        jsonDecode(File('../spec/translit-fixtures.json').readAsStringSync())
+            as Map<String, dynamic>;
     for (final row in fx['rows'] as List) {
       final fidel = row[0] as String, latin = row[1] as String;
       expect(fidelToLatin(fidel, homophones: false), latin, reason: fidel);
