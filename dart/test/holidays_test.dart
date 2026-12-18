@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:fidelkit/fidelkit.dart';
 import 'package:test/test.dart';
 
@@ -7,6 +10,7 @@ Map<String, String> _asMap(int year) => {
     };
 
 void main() {
+  holidayFixtureTests();
   test('2026 dates', () {
     expect(_asMap(2026), {
       'genna': '1-7',
@@ -50,5 +54,21 @@ void main() {
     expect(dates, [...dates]..sort());
     expect(() => ethiopianHolidays(1899), throwsRangeError);
     expect(() => ethiopianHolidays(2100), throwsRangeError);
+  });
+}
+
+// Differential check: every supported year must match the TypeScript reference.
+// Fixture generated from the TS build (see spec/holidays-fixtures.json).
+void holidayFixtureTests() {
+  test('all years 1900-2099 match the TypeScript reference', () {
+    final fx = jsonDecode(File('../spec/holidays-fixtures.json').readAsStringSync())
+        as Map<String, dynamic>;
+    final years = fx['years'] as Map<String, dynamic>;
+    for (final entry in years.entries) {
+      final got = ethiopianHolidays(int.parse(entry.key))
+          .map((h) => [h.id, h.nameAm, h.nameEn, h.date.year, h.date.month, h.date.day])
+          .toList();
+      expect(got, entry.value, reason: entry.key);
+    }
   });
 }
