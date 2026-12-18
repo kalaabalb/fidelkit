@@ -114,7 +114,7 @@ Some sequences are ambiguous on their own: ስ + ሀ would read as ሸ ("she"). 
 
 - [x] Latin ⇄ Fidel transliteration with a documented scheme and round-trip tests
 - [x] Web playground that works offline ([live](https://kalaabalb.github.io/fidelkit/))
-- [x] Publish to npm (v0.1.0); later releases publish from GitHub Actions with provenance
+- [x] Publish to npm (v0.1.0); v0.2.0 onward is published from GitHub Actions with provenance
 - [x] Dart port for Flutter, reusing `spec/vectors.json` (in `dart/`, published as v0.1.0 on pub.dev)
 - [ ] Fixed Ethiopian holidays
 
