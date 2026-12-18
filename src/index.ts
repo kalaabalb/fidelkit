@@ -29,3 +29,6 @@ export type { NormalizeOptions, HomophoneFamily } from "./normalize.js";
 
 export { fidelToLatin, latinToFidel } from "./transliterate.js";
 export type { FidelToLatinOptions } from "./transliterate.js";
+
+export { ethiopianHolidays } from "./holidays.js";
+export type { Holiday } from "./holidays.js";

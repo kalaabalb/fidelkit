@@ -88,6 +88,15 @@ The test suite checks the conversion against known New Year dates (for example 1
 
 Each syllable keeps its vowel order (ሔ → ሄ). The rare 8th-slot letters ሗ and ፇ are left unchanged, because their sounds differ from the letters in the target row. Other options: Ethiopic punctuation to ASCII (default), Ge'ez numerals to digits, Unicode NFC.
 
+### Holidays
+
+```ts
+import { ethiopianHolidays } from "fidelkit";
+ethiopianHolidays(2026); // Genna, Timkat, Adwa, Siklet, Fasika, Enkutatash, Meskel ...
+```
+
+Covers the holidays that follow fixed or computable rules, for Gregorian years 1900 to 2099, with Amharic and English names. Eid al-Fitr, Eid al-Adha and Mawlid are not included because they depend on moon sighting. Dates were checked against published 2026 and 2027 lists, but they are observed dates, not a legal gazette. Amharic holiday names have not yet been reviewed by a native speaker.
+
 ### Transliteration
 
 `fidelToLatin(text)` and `latinToFidel(text)` convert between Fidel and a Latin spelling. The scheme is this library's own (not SERA or ISO), and is built so that it can be read back:
@@ -116,7 +125,7 @@ Some sequences are ambiguous on their own: ስ + ሀ would read as ሸ ("she"). 
 - [x] Web playground that works offline ([live](https://kalaabalb.github.io/fidelkit/))
 - [x] Publish to npm (v0.1.0); v0.2.0 onward is published from GitHub Actions with provenance
 - [x] Dart port for Flutter, reusing `spec/vectors.json` (in `dart/`, published as v0.1.0 on pub.dev)
-- [ ] Fixed Ethiopian holidays
+- [x] Ethiopian holidays (rule-based; Muslim holidays excluded)
 
 ## Contributing
 

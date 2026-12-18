@@ -2,7 +2,7 @@
 import {
   toGeezNumber, fromGeezNumber, isGeezNumber, numberToAmharicWords,
   latinToFidel, fidelToLatin, normalizeAmharic,
-  gregorianToEthiopian, ethiopianToGregorian, formatEthiopian,
+  gregorianToEthiopian, ethiopianToGregorian, formatEthiopian, ethiopianHolidays,
 } from "../dist/index.js";
 
 const HELP = `fidelkit: Amharic / Ethiopic text tools (offline)
@@ -15,6 +15,7 @@ Usage:
   fidelkit normalize <text>         unify homophone letters
   fidelkit date [YYYY-MM-DD]        Gregorian -> Ethiopian (default: today)
   fidelkit edate <Y-M-D>            Ethiopian -> Gregorian
+  fidelkit holidays [YYYY]          public holidays for a Gregorian year (default: this year)
 
 Add --en to "date" for English month names. Text can also be piped on stdin.
 `;
@@ -63,6 +64,12 @@ try {
     const [y, m, d] = parseYmd(rest[0]);
     const g = ethiopianToGregorian(y, m, d);
     console.log(`${g.year}-${String(g.month).padStart(2, "0")}-${String(g.day).padStart(2, "0")}`);
+  } else if (cmd === "holidays") {
+    const year = rest[0] ? Number(rest[0]) : new Date().getFullYear();
+    for (const h of ethiopianHolidays(year)) {
+      const d = `${h.date.year}-${String(h.date.month).padStart(2, "0")}-${String(h.date.day).padStart(2, "0")}`;
+      console.log(`${d}  ${flags.has("--en") ? h.nameEn : h.nameAm}`);
+    }
   } else {
     console.error(`unknown command: ${cmd}\n`);
     process.stderr.write(HELP);
