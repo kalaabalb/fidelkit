@@ -1,0 +1,34 @@
+{
+  "note": "Casual Latin typing to Fidel. Shared by every port. 'rules' are the rule engine alone (dictionary off). 'candidates' must appear in the ranked list for the word, 'first' must be the first entry.",
+  "rules": [
+    { "in": "selam", "out": "ሰላም" },
+    { "in": "ameseginalehu", "out": "አመሰግናለሁ" },
+    { "in": "nachihu", "out": "ናችሁ" },
+    { "in": "dehna", "out": "ደህና" },
+    { "in": "ayzoh", "out": "አይዞህ" },
+    { "in": "beTam", "out": "በጣም" },
+    { "in": "Chewata", "out": "ጨዋታ" },
+    { "in": "yirga", "out": "ይርጋ" },
+    { "in": "amarigna", "out": "አማርኛ" }
+  ],
+  "candidates": [
+    { "in": "endet", "includes": ["እንዴት"] },
+    { "in": "ityopia", "includes": ["ኢትዮጵያ"] },
+    { "in": "Tena", "includes": ["ጤና"] },
+    { "in": "konjo", "includes": ["ቆንጆ"] },
+    { "in": "meche", "includes": ["መቼ"] },
+    { "in": "yistilign", "includes": ["ይስጥልኝ"] }
+  ],
+  "dictionary": [
+    { "in": "endet", "first": "እንዴት" },
+    { "in": "ityopia", "first": "ኢትዮጵያ" },
+    { "in": "ethiopia", "first": "ኢትዮጵያ" },
+    { "in": "tena", "first": "ጤና" },
+    { "in": "meche", "first": "መቼ" }
+  ],
+  "text": [
+    { "in": "selam, endet nachihu. Adis Abeba!", "out": "ሰላም, እንዴት ናችሁ. አዲስ አበባ!" },
+    { "in": "selam, endet nachihu. Adis Abeba!", "punctuation": "ethiopic", "out": "ሰላም፣ እንዴት ናችሁ። አዲስ አበባ!" },
+    { "in": "12 betam", "out": "12 በጣም" }
+  ]
+}

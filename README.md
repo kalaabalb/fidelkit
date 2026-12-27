@@ -55,6 +55,7 @@ latinToFidel("selam");       // "ሰላም"
 
 ```bash
 npx fidelkit fidel selam        # ሰላም
+npx fidelkit type selam endet   # ሰላም እንዴት
 npx fidelkit geez 123           # ፻፳፫
 npx fidelkit words 2026         # ሁለት ሺህ ሃያ ስድስት
 npx fidelkit date 2026-09-11    # ዓርብ፣ መስከረም 1 2019 ዓ.ም
@@ -110,6 +111,18 @@ Consonants: h l m r s sh q b v t ch n ny k kh w z zh y d dh j g, and tt (ጠ), c
 
 Some sequences are ambiguous on their own: ስ + ሀ would read as ሸ ("she"). The encoder writes an apostrophe where that happens (`s'he`), and the decoder drops an apostrophe between two syllables. For Ethiopic syllables, spaces and punctuation, `latinToFidel(fidelToLatin(x))` equals `x` once homophones are normalized (the tests check every syllable, every pair, and thousands of random runs). Pass `{ homophones: false }` to keep ሐ ሠ ዐ ፀ as they are (they then pass through untransliterated).
 
+### Casual typing (how people text it)
+
+`casualToFidel(text)` converts the way people actually write Amharic in Latin letters, which `latinToFidel` (strict, reversible) does not: `selam endet nachihu` becomes `ሰላም እንዴት ናችሁ`.
+
+```ts
+casualToFidel("selam endet nachihu");      // ሰላም እንዴት ናችሁ
+casualToFidel("beTam");                    // በጣም   (capital T is ጠ)
+casualCandidates("konjo");                 // ["ቆንጆ", "ኮንጆ"]  ranked, for a suggestion bar
+```
+
+Casual spelling is lossy: one spelling can stand for several Amharic words, so this is a best guess, and `casualCandidates(word)` gives ranked alternatives for a keyboard to offer. The rules: capital `T`, `C`, `P` (or `t'`, `ch'`, `p'`) are the ጠ ጨ ጰ rows; `gn` is ኝ; `ee` is the 5th order; an `i` between consonants is just a filler vowel (`nachihu` is ናችሁ); doubled consonants collapse; a small built-in word list (greetings, common words) wins first. Shared test vectors live in `spec/casual-vectors.json` so ports agree. The word list and rules need native-speaker review.
+
 ## Limitations
 
 - **Normalization is lossy.** It cannot be undone, and it changes some real words: ዓ.ም ("E.C.") becomes ኣ.ም, because ዓ (4th order of ዐ) maps to ኣ (4th order of አ). Keep the original text for display and normalize only for matching.
@@ -126,6 +139,8 @@ Some sequences are ambiguous on their own: ስ + ሀ would read as ሸ ("she"). 
 - [x] Publish to npm (v0.1.0); v0.2.0 onward is published from GitHub Actions with provenance
 - [x] Dart port for Flutter, reusing `spec/vectors.json` (in `dart/`, published as v0.1.0 on pub.dev)
 - [x] Ethiopian holidays (rule-based; Muslim holidays excluded)
+- [x] Casual typing engine for keyboards (`casualToFidel`, `casualCandidates`)
+- [ ] Android keyboard and Linux input method built on it
 
 ## Contributing
 

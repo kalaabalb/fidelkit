@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import {
   toGeezNumber, fromGeezNumber, isGeezNumber, numberToAmharicWords,
-  latinToFidel, fidelToLatin, normalizeAmharic,
+  latinToFidel, fidelToLatin, normalizeAmharic, casualToFidel,
   gregorianToEthiopian, ethiopianToGregorian, formatEthiopian, ethiopianHolidays,
 } from "../dist/index.js";
 
@@ -11,6 +11,7 @@ Usage:
   fidelkit geez <number|፻፳፫>        Ge'ez numeral <-> Arabic number
   fidelkit words <number>           number in Amharic words
   fidelkit fidel <latin text>       Latin letters -> Fidel      (selam -> ሰላም)
+  fidelkit type <casual text>       how people text it   (selam endet -> ሰላም እንዴት)
   fidelkit latin <fidel text>       Fidel -> Latin letters
   fidelkit normalize <text>         unify homophone letters
   fidelkit date [YYYY-MM-DD]        Gregorian -> Ethiopian (default: today)
@@ -49,6 +50,8 @@ try {
     console.log(numberToAmharicWords(Number((await input()).trim())));
   } else if (cmd === "fidel") {
     console.log(latinToFidel(await input()));
+  } else if (cmd === "type") {
+    console.log(casualToFidel(await input()));
   } else if (cmd === "latin") {
     console.log(fidelToLatin(await input()));
   } else if (cmd === "normalize") {

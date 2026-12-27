@@ -32,3 +32,6 @@ export type { FidelToLatinOptions } from "./transliterate.js";
 
 export { ethiopianHolidays } from "./holidays.js";
 export type { Holiday } from "./holidays.js";
+
+export { casualToFidel, casualCandidates } from "./casual.js";
+export type { CasualOptions } from "./casual.js";
