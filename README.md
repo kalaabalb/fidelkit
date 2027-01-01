@@ -142,6 +142,11 @@ Casual spelling is lossy: one spelling can stand for several Amharic words, so t
 - [x] Casual typing engine for keyboards (`casualToFidel`, `casualCandidates`)
 - [ ] Android keyboard and Linux input method built on it
 
+## Built with fidelkit
+
+- [fidel-editor](https://github.com/kalaabalb/fidel-editor): a layer-based editor for Ethiopic lettering (logos, posters, short animations) that uses the same transliteration scheme.
+- [fidel-keyboard](https://github.com/kalaabalb/fidel-keyboard): an Android keyboard that ports the typing engine to Kotlin (work in progress).
+
 ## Contributing
 
 Corrections to spellings, new test vectors and bug reports are all welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
